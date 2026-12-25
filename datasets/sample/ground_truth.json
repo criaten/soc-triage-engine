@@ -1,0 +1,91 @@
+{
+  "description": "Synthetic 24-hour dataset with injected, labelled attack scenarios.",
+  "window_start": "2026-12-24T00:00:00",
+  "seed": null,
+  "scenarios": [
+    {
+      "id": "ssh-brute-1",
+      "technique": "T1110.001",
+      "entity": "203.0.113.45",
+      "label": "140 failed SSH logins against root, admin, oracle, postgres in 12 min",
+      "expected_rule": "SSH-001"
+    },
+    {
+      "id": "ssh-brute-2",
+      "technique": "T1110.001",
+      "entity": "198.51.100.23",
+      "label": "60 failed SSH logins against ubuntu in 6 min",
+      "expected_rule": "SSH-001"
+    },
+    {
+      "id": "ssh-breach-brute",
+      "technique": "T1110.001",
+      "entity": "192.0.2.77",
+      "label": "Brute force preceding a successful login",
+      "expected_rule": "SSH-001"
+    },
+    {
+      "id": "ssh-breach-breach",
+      "technique": "T1078",
+      "entity": "192.0.2.77",
+      "label": "Successful authentication as 'backup' after 25 failures",
+      "expected_rule": "SSH-003"
+    },
+    {
+      "id": "cred-stuffing-1-brute",
+      "technique": "T1110.001",
+      "entity": "203.0.113.99",
+      "label": "Same burst also meets the brute-force threshold",
+      "expected_rule": "SSH-001"
+    },
+    {
+      "id": "cred-stuffing-1",
+      "technique": "T1110.004",
+      "entity": "203.0.113.99",
+      "label": "90 failures across 33 usernames in under 8 minutes",
+      "expected_rule": "SSH-002"
+    },
+    {
+      "id": "spray-1",
+      "technique": "T1110.003",
+      "entity": "203.0.113.180",
+      "label": "Password spraying: one attempt against each of 45 accounts over 8 hours",
+      "expected_rule": "ML-001"
+    },
+    {
+      "id": "web-scan-1",
+      "technique": "T1595.002",
+      "entity": "198.51.100.140",
+      "label": "220 requests over 20+ probe paths, mostly 404",
+      "expected_rule": "WEB-001"
+    },
+    {
+      "id": "web-sqli-1",
+      "technique": "T1190",
+      "entity": "192.0.2.201",
+      "label": "Exploitation payloads in request path/query",
+      "expected_rule": "WEB-002"
+    },
+    {
+      "id": "web-traversal-1",
+      "technique": "T1190",
+      "entity": "192.0.2.202",
+      "label": "Exploitation payloads in request path/query",
+      "expected_rule": "WEB-002"
+    },
+    {
+      "id": "off-hours-1",
+      "technique": "T1078",
+      "entity": "ahmed.m",
+      "label": "'ahmed.m' authenticated at 03:12 from 198.51.100.55",
+      "expected_rule": "AUTH-001"
+    },
+    {
+      "id": "new-source-1",
+      "technique": "T1078.004",
+      "entity": "192.0.2.88",
+      "label": "'sara.h' authenticated from a never-before-seen address",
+      "expected_rule": "AUTH-002"
+    }
+  ]
+}
